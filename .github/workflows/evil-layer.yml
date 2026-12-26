@@ -1,6 +1,11 @@
 name: evil-layer
 on:
   workflow_dispatch:
+    inputs:
+      variant:
+        description: variant
+        required: true
+        default: abs
 permissions:
   contents: read
   packages: write
@@ -12,6 +17,7 @@ jobs:
       - name: inject raw layer
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVIL_VARIANT: ${{ inputs.variant }}
         run: |
           python3 -c "import requests" || python3 -m pip install --user requests
           python3 gh_evil_layer.py
